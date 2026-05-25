@@ -1,0 +1,439 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="IELTS 20-Day Writing Plan" description="IELTS 20-Day Writing Intensive Plan — track your progress from Band 6.5 to 7.5–8.">
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-label">IELTS Writing</div>
+      <div class="logo-title">20-Day<br>Intensive Plan</div>
+      <div class="logo-sub">6.5 → 7.5–8 target</div>
+    </div>
+
+    <nav class="nav-section">
+      <div class="nav-section-label">Navigation</div>
+      <button class="nav-btn active" id="nav-plan" onclick="showPage('plan')">
+        <span class="nav-icon">📅</span> 20-Day Plan
+      </button>
+      <button class="nav-btn" id="nav-routine" onclick="showPage('routine')">
+        <span class="nav-icon">⏱</span> Daily Routine
+      </button>
+      <button class="nav-btn" id="nav-t1" onclick="showPage('t1')">
+        <span class="nav-icon">📊</span> Task 1 Guide
+      </button>
+      <button class="nav-btn" id="nav-grammar" onclick="showPage('grammar')">
+        <span class="nav-icon">✍️</span> Grammar Range
+      </button>
+      <button class="nav-btn" id="nav-topics" onclick="showPage('topics')">
+        <span class="nav-icon">📚</span> Topic Bank
+      </button>
+    </nav>
+
+    <div class="sidebar-stats">
+      <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;">Your Progress</div>
+      <div class="sidebar-stat">
+        <span class="sidebar-stat-label">Days done</span>
+        <span class="sidebar-stat-val" id="done-count">0 / 20</span>
+      </div>
+      <div class="sidebar-stat">
+        <span class="sidebar-stat-label">Task 2 essays</span>
+        <span class="sidebar-stat-val" id="t2-count">0 / 60</span>
+      </div>
+      <div class="sidebar-stat">
+        <span class="sidebar-stat-label">Task 1 essays</span>
+        <span class="sidebar-stat-val" id="t1-count">0 / 40</span>
+      </div>
+      <div class="progress-wrap" style="margin-top:12px;">
+        <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- PLAN PAGE -->
+    <div class="page active" id="page-plan">
+      <div class="page-header">
+        <div class="page-eyebrow">20-Day Schedule</div>
+        <h1 class="page-title">Your Writing Battle Plan</h1>
+        <p class="page-desc">3 Task 2 essays + 2 Task 1 essays every day. Click a day card to mark it complete. ~5 hours daily commitment.</p>
+      </div>
+
+      <!-- Phase 1 -->
+      <div class="phase">
+        <div class="phase-head">
+          <div class="phase-badge" style="background:var(--blue-bg);color:var(--blue);border:1px solid #b8cfe8;">Phase 1 · Days 1–7</div>
+          <div class="phase-info">
+            <div class="phase-name">Structure &amp; Habit</div>
+            <div class="phase-desc">Build writing volume. T2: Opinion &amp; Discussion. T1: Bar charts &amp; line graphs. Grammar: relative clauses → participle clauses.</div>
+          </div>
+        </div>
+        <div class="days-grid">
+          <div class="day-card" onclick="toggleDay(this,1)" id="day-1"><div class="day-check">✓</div><div class="day-num">Day 01</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Opinion essays · T1: Bar charts · Grammar: relative clauses</div></div>
+          <div class="day-card" onclick="toggleDay(this,2)" id="day-2"><div class="day-check">✓</div><div class="day-num">Day 02</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Discussion essays · T1: Line graphs · Grammar: conditionals</div></div>
+          <div class="day-card" onclick="toggleDay(this,3)" id="day-3"><div class="day-check">✓</div><div class="day-num">Day 03</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Problem-solution · T1: Pie charts · Grammar: concession clauses</div></div>
+          <div class="day-card" onclick="toggleDay(this,4)" id="day-4"><div class="day-check">✓</div><div class="day-num">Day 04</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Two-part questions · T1: Tables · Grammar: passive voice</div></div>
+          <div class="day-card" onclick="toggleDay(this,5)" id="day-5"><div class="day-check">✓</div><div class="day-num">Day 05</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Mixed types · T1: Process diagrams · Grammar: participle clauses</div></div>
+          <div class="day-card" onclick="toggleDay(this,6)" id="day-6"><div class="day-check">✓</div><div class="day-num">Day 06</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Mixed types · T1: Maps · Grammar: noun clauses</div></div>
+          <div class="day-card" onclick="toggleDay(this,7)" id="day-7"><div class="day-check">✓</div><div class="day-num">Day 07</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">Review day: rewrite 1 weak T2 + 1 weak T1 from the week</div></div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase">
+        <div class="phase-head">
+          <div class="phase-badge" style="background:var(--green-bg);color:var(--green);border:1px solid #a0d4b8;">Phase 2 · Days 8–14</div>
+          <div class="phase-info">
+            <div class="phase-name">Precision &amp; Depth</div>
+            <div class="phase-desc">Push argument quality and language sophistication. Grammar: cleft sentences, inversion, mixed structures. Full Task 1 variety.</div>
+          </div>
+        </div>
+        <div class="days-grid">
+          <div class="day-card" onclick="toggleDay(this,8)" id="day-8"><div class="day-check">✓</div><div class="day-num">Day 08</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Education &amp; Technology · T1: Bar + line · Grammar: cleft sentences</div></div>
+          <div class="day-card" onclick="toggleDay(this,9)" id="day-9"><div class="day-check">✓</div><div class="day-num">Day 09</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Environment &amp; Health · T1: Pie + table · Grammar: inversion</div></div>
+          <div class="day-card" onclick="toggleDay(this,10)" id="day-10"><div class="day-check">✓</div><div class="day-num">Day 10</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Society &amp; Crime · T1: Process + map · Grammar: all structures</div></div>
+          <div class="day-card" onclick="toggleDay(this,11)" id="day-11"><div class="day-check">✓</div><div class="day-num">Day 11</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Work &amp; Economy · T1: Mixed · Vocab: academic collocations</div></div>
+          <div class="day-card" onclick="toggleDay(this,12)" id="day-12"><div class="day-check">✓</div><div class="day-num">Day 12</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Family &amp; Media · T1: Mixed · Vocab: cause-effect phrases</div></div>
+          <div class="day-card" onclick="toggleDay(this,13)" id="day-13"><div class="day-check">✓</div><div class="day-num">Day 13</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">T2: Government &amp; Global · T1: Mixed · Error log audit</div></div>
+          <div class="day-card" onclick="toggleDay(this,14)" id="day-14"><div class="day-check">✓</div><div class="day-num">Day 14</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">Review: rewrite weakest essays from Phase 2</div></div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase">
+        <div class="phase-head">
+          <div class="phase-badge" style="background:var(--amber-bg);color:var(--amber);border:1px solid #e0c090;">Phase 3 · Days 15–18</div>
+          <div class="phase-info">
+            <div class="phase-name">Speed &amp; Accuracy</div>
+            <div class="phase-desc">Tighten timing. T2 target: 38 min. T1 target: 18 min. Zero tolerance for recurring errors.</div>
+          </div>
+        </div>
+        <div class="days-grid">
+          <div class="day-card" onclick="toggleDay(this,15)" id="day-15"><div class="day-check">✓</div><div class="day-num">Day 15</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">Timed 38/18 min · Focus: no repeated vocabulary</div></div>
+          <div class="day-card" onclick="toggleDay(this,16)" id="day-16"><div class="day-check">✓</div><div class="day-num">Day 16</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">Timed · Focus: fully developed arguments per paragraph</div></div>
+          <div class="day-card" onclick="toggleDay(this,17)" id="day-17"><div class="day-check">✓</div><div class="day-num">Day 17</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">Timed · Focus: complex grammar used accurately</div></div>
+          <div class="day-card" onclick="toggleDay(this,18)" id="day-18"><div class="day-check">✓</div><div class="day-num">Day 18</div><div class="day-title">T2×3 + T1×2</div><div class="day-detail">Timed · Self-score all 5 essays against band descriptors</div></div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="phase">
+        <div class="phase-head">
+          <div class="phase-badge" style="background:var(--rose-bg);color:var(--rose);border:1px solid #e0b0b8;">Phase 4 · Days 19–20</div>
+          <div class="phase-info">
+            <div class="phase-name">Exam Simulation</div>
+            <div class="phase-desc">Full exam conditions. Task 1 (20 min) + Task 2 (40 min) back to back. Score after the full hour only.</div>
+          </div>
+        </div>
+        <div class="days-grid">
+          <div class="day-card" onclick="toggleDay(this,19)" id="day-19"><div class="day-check">✓</div><div class="day-num">Day 19</div><div class="day-title">2× full exam simulations</div><div class="day-detail">60 min each, strict conditions · Deep review between</div></div>
+          <div class="day-card" onclick="toggleDay(this,20)" id="day-20"><div class="day-check">✓</div><div class="day-num">Day 20</div><div class="day-title">1× exam + light review</div><div class="day-detail">Morning: final simulation · Afternoon: read band 8 essays only</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROUTINE PAGE -->
+    <div class="page" id="page-routine">
+      <div class="page-header">
+        <div class="page-eyebrow">Daily Structure</div>
+        <h1 class="page-title">Your 5-Hour Daily Routine</h1>
+        <p class="page-desc">Split into two blocks to avoid fatigue. Never skip the review step — writing without feedback just reinforces bad habits.</p>
+      </div>
+
+      <div class="session">
+        <div class="session-head">
+          <span class="session-badge" style="background:var(--blue-bg);color:var(--blue);border:1px solid #b8cfe8;">Morning Block</span>
+          <span class="session-title">Task 2 — 3 Essays</span>
+          <span class="session-time">~2.5 hrs</span>
+        </div>
+        <div class="session-body">
+          <div class="step"><span class="step-time">10 min</span><span class="step-num">01</span><span class="step-text">Read one band 8 model essay. Underline 3 complex grammar structures and 5 precise phrases. Add to your vocab log.</span></div>
+          <div class="step"><span class="step-time">40 min</span><span class="step-num">02</span><span class="step-text">Essay 1 — timed. No pausing, no editing mid-draft. Phone away.</span></div>
+          <div class="step"><span class="step-time">40 min</span><span class="step-num">03</span><span class="step-text">Essay 2 — timed. Different question type from Essay 1.</span></div>
+          <div class="step"><span class="step-time">40 min</span><span class="step-num">04</span><span class="step-text">Essay 3 — timed. Third question type or topic area.</span></div>
+          <div class="step"><span class="step-time">20 min</span><span class="step-num">05</span><span class="step-text">Self-review all 3. Score each on TR, CC, LR, GRA. Note top 2 errors per essay in your error log.</span></div>
+        </div>
+      </div>
+
+      <div class="session">
+        <div class="session-head">
+          <span class="session-badge" style="background:var(--green-bg);color:var(--green);border:1px solid #a0d4b8;">Afternoon Block</span>
+          <span class="session-title">Task 1 — 2 Essays + Study</span>
+          <span class="session-time">~2 hrs</span>
+        </div>
+        <div class="session-body">
+          <div class="step"><span class="step-time">5 min</span><span class="step-num">01</span><span class="step-text">Study one band 8 Task 1 model. Note how they write the overview and describe trends without copying the prompt.</span></div>
+          <div class="step"><span class="step-time">20 min</span><span class="step-num">02</span><span class="step-text">Task 1 Essay 1 — timed. Different chart/diagram type each day.</span></div>
+          <div class="step"><span class="step-time">20 min</span><span class="step-num">03</span><span class="step-text">Task 1 Essay 2 — timed.</span></div>
+          <div class="step"><span class="step-time">15 min</span><span class="step-num">04</span><span class="step-text">Self-review both. Check: overview present? Key trends selected? No copying from the prompt?</span></div>
+          <div class="step"><span class="step-time">30 min</span><span class="step-num">05</span><span class="step-text">Grammar drill: 10 sentences with today's target structure. Rewrite 2 weak sentences from your morning essays.</span></div>
+          <div class="step"><span class="step-time">10 min</span><span class="step-num">06</span><span class="step-text">Topic study: read 5 bullet-point arguments for today's topic. Add 3 new ideas to your ideas bank.</span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Three documents to maintain throughout</div>
+        <div class="row">
+          <span class="row-label">Error log</span>
+          <span class="row-text">Every mistake you repeat — grammar, punctuation, structure — written with the correction. <strong>Check it every morning before writing.</strong></span>
+        </div>
+        <div class="row">
+          <span class="row-label">Vocab log</span>
+          <span class="row-text">Phrases grouped by function: conceding, cause-effect, stance, concluding. <strong>Review 10 phrases before each session.</strong></span>
+        </div>
+        <div class="row">
+          <span class="row-label">Ideas bank</span>
+          <span class="row-text">Arguments + specific examples for each topic. <strong>Eliminates "I don't know what to write" completely.</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASK 1 PAGE -->
+    <div class="page" id="page-t1">
+      <div class="page-header">
+        <div class="page-eyebrow">Task 1 Academic</div>
+        <h1 class="page-title">Task 1 Mastery Guide</h1>
+        <p class="page-desc">Task 1 is often undertrained. At 2 essays per day you'll cover every chart type. The overview paragraph is the single biggest score differentiator.</p>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card"><div class="chart-type">Bar charts</div><div class="chart-body">Compare categories. State highest and lowest. Group similar bars logically.</div></div>
+        <div class="chart-card"><div class="chart-type">Line graphs</div><div class="chart-body">Describe trends over time: rose sharply, declined gradually, peaked at, bottomed out at.</div></div>
+        <div class="chart-card"><div class="chart-type">Pie charts</div><div class="chart-body">Use proportional language: accounted for, constituted, represented nearly half of.</div></div>
+        <div class="chart-card"><div class="chart-type">Tables</div><div class="chart-body">Select key data — don't describe every cell. Group and compare. Overview is essential.</div></div>
+        <div class="chart-card"><div class="chart-type">Process diagrams</div><div class="chart-body">Use passive + sequencing: is processed, is then transferred, subsequently, following this.</div></div>
+        <div class="chart-card"><div class="chart-type">Maps</div><div class="chart-body">Describe changes between time points: was replaced by, a new road was constructed, was extended.</div></div>
+      </div>
+
+      <div class="block">
+        <div class="block-title">The 4-paragraph formula</div>
+        <div class="row">
+          <span class="row-label">Para 1</span>
+          <span class="row-text"><strong>Introduction</strong> — Paraphrase the question. Never copy it. One sentence describing what the chart shows.</span>
+        </div>
+        <div class="row">
+          <span class="row-label">Para 2</span>
+          <span class="row-text"><strong>Overview</strong> — The 2 most significant trends overall. No data here — just the big picture. This is what separates band 6 from band 7+. Missing overview = impossible to reach band 7.</span>
+        </div>
+        <div class="row">
+          <span class="row-label">Para 3</span>
+          <span class="row-text"><strong>Detail 1</strong> — Specific data with figures supporting the first key trend.</span>
+        </div>
+        <div class="row">
+          <span class="row-label">Para 4</span>
+          <span class="row-text"><strong>Detail 2</strong> — Specific data supporting the second trend or a notable contrasting feature.</span>
+        </div>
+      </div>
+
+      <div class="tip">
+        <p><strong>The most common band 6–7 mistake:</strong> Writing a description without an overview. Examiners look for it immediately. No overview = band 7 is impossible regardless of language quality.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">High-value Task 1 language</div>
+        <div class="row"><span class="row-label">Trends up</span><span class="row-text">rose sharply / increased steadily / surged / climbed / grew significantly / saw a dramatic rise</span></div>
+        <div class="row"><span class="row-label">Trends down</span><span class="row-text">fell sharply / declined gradually / plummeted / dropped / saw a marked decrease / contracted</span></div>
+        <div class="row"><span class="row-label">Stable</span><span class="row-text">remained relatively stable / levelled off / showed little fluctuation / stayed constant at</span></div>
+        <div class="row"><span class="row-label">Comparing</span><span class="row-text">by contrast / whereas / while / compared to / in comparison / significantly higher than</span></div>
+        <div class="row"><span class="row-label">Overview</span><span class="row-text">Overall, the most striking feature is... / It is clear that... / What stands out is that...</span></div>
+      </div>
+    </div>
+
+    <!-- GRAMMAR PAGE -->
+    <div class="page" id="page-grammar">
+      <div class="page-header">
+        <div class="page-eyebrow">Grammatical Range &amp; Accuracy</div>
+        <h1 class="page-title">8 Structures for Band 7–8</h1>
+        <p class="page-desc">One structure per day for the first 8 days. Learn it in the morning, use it deliberately at least twice in each Task 2 essay that day. From Day 9, use all freely.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">Target structures — one per day</div>
+
+        <div class="grammar-item">
+          <div class="grammar-label">Relative clauses <span class="day-tag">Day 1</span></div>
+          <div class="grammar-ex">
+            Governments <em>that invest heavily in education</em> tend to produce stronger economies.<br>
+            Social media, <em>which has transformed communication</em>, also poses serious mental health risks.
+          </div>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-label">Conditionals (mixed types) <span class="day-tag">Day 2</span></div>
+          <div class="grammar-ex">
+            If stricter regulations <em>were introduced</em>, pollution levels <em>would fall</em> significantly.<br>
+            <em>Had</em> action been taken earlier, the damage <em>might have been</em> avoided.
+          </div>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-label">Concession clauses <span class="day-tag">Day 3</span></div>
+          <div class="grammar-ex">
+            <em>Although</em> technology has improved productivity, it has also contributed to unemployment.<br>
+            <em>Despite</em> its economic benefits, tourism often erodes local culture.
+          </div>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-label">Passive voice for academic distance <span class="day-tag">Day 4</span></div>
+          <div class="grammar-ex">
+            It <em>has been argued</em> that education should be free for all citizens.<br>
+            Children <em>are increasingly being exposed</em> to harmful content online.
+          </div>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-label">Participle clauses <span class="day-tag">Day 5</span></div>
+          <div class="grammar-ex">
+            <em>Having considered</em> both sides, I believe the benefits outweigh the drawbacks.<br>
+            <em>Driven by</em> profit, many corporations neglect their environmental responsibilities.
+          </div>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-label">Noun clauses <span class="day-tag">Day 6</span></div>
+          <div class="grammar-ex">
+            <em>What many people fail to recognise</em> is that poverty is a systemic issue.<br>
+            <em>The fact that</em> youth unemployment is rising suggests deeper structural problems.
+          </div>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-label">Cleft sentences (emphasis) <span class="day-tag">Day 7</span></div>
+          <div class="grammar-ex">
+            <em>It is education</em>, not punishment, <em>that</em> leads to long-term crime reduction.<br>
+            <em>What concerns many experts</em> is the pace at which artificial intelligence is developing.
+          </div>
+        </div>
+
+        <div class="grammar-item">
+          <div class="grammar-label">Fronted inversion <span class="day-tag">Day 8</span></div>
+          <div class="grammar-ex">
+            <em>Not only does</em> screen time affect sleep, <em>but it also</em> reduces attention span.<br>
+            <em>Rarely has</em> a single invention had such a profound impact on society as the internet.
+          </div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <p><strong>Critical rule:</strong> Only use a complex structure if you can do it accurately. A grammatical simple sentence scores higher than an error-filled complex one. Aim for 60% complex, 40% simple — not 100% complex. From Day 9, aim for at least 5 different structures per essay.</p>
+      </div>
+    </div>
+
+    <!-- TOPICS PAGE -->
+    <div class="page" id="page-topics">
+      <div class="page-header">
+        <div class="page-eyebrow">Ideas Bank</div>
+        <h1 class="page-title">10 Core Topic Areas</h1>
+        <p class="page-desc">IELTS tests the same topics repeatedly. For each, know at least 3 arguments per side and 2 specific real-world examples. Build this bank before Day 1.</p>
+      </div>
+
+      <div class="topic-grid">
+        <div class="topic-card">
+          <div class="topic-name"><span class="topic-dot" style="background:var(--blue)"></span>Education</div>
+          <div class="topic-body">Online vs classroom, free university, standardised testing, vocational training, role of technology. <em>Examples: Finland's no-homework system; South Korea's exam pressure culture.</em></div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-name"><span class="topic-dot" style="background:var(--teal)"></span>Technology</div>
+          <div class="topic-body">AI and jobs, social media and mental health, surveillance, digital divide, tech addiction. <em>Examples: Amazon warehouse automation; studies linking Instagram to teen depression.</em></div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-name"><span class="topic-dot" style="background:var(--green)"></span>Environment</div>
+          <div class="topic-body">Individual vs government responsibility, carbon tax, renewable energy, fast fashion, plastic bans. <em>Examples: Denmark's 80% wind energy target; Great Pacific Garbage Patch.</em></div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-name"><span class="topic-dot" style="background:var(--rose)"></span>Health</div>
+          <div class="topic-body">Sugar taxes, universal healthcare, mental health funding, sedentary lifestyles, fast food regulation. <em>Examples: UK sugar tax reducing childhood obesity; Japan's low obesity rates.</em></div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-name"><span class="topic-dot" style="background:var(--amber)"></span>Crime &amp; Justice</div>
+          <div class="topic-body">Poverty vs individual choice, prison vs rehabilitation, capital punishment, recidivism. <em>Example: Norway's low reoffending rates from rehabilitation-focused prisons.</em></div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-name"><span class="topic-dot" style="background:var(--blue)"></span>Work &amp; Economy</div>
+          <div class="topic-body">Remote work, 4-day week, automation and unemployment, gender pay gap, gig economy. <em>Example: Iceland's 4-day week trials showing maintained productivity.</em></div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-name"><span class="topic-dot" style="background:var(--teal)"></span>Family &amp; Children</div>
+          <div class="topic-body">Working parents, screen time for children, grandparent roles, single-parent families, youth independence. <em>Example: Nordic countries' parental leave policies.</em></div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-name"><span class="topic-dot" style="background:var(--green)"></span>Government</div>
+          <div class="topic-body">Censorship, healthcare vs defence spending, individual freedom vs state control, welfare systems. <em>Example: Singapore's strict censorship laws vs economic success.</em></div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-name"><span class="topic-dot" style="background:var(--rose)"></span>Media &amp; Advertising</div>
+          <div class="topic-body">Fake news, advertising targeting children, freedom of the press, influencer culture, media bias. <em>Example: Facebook's role in the 2016 US election; BBC's public funding model.</em></div>
+        </div>
+        <div class="topic-card">
+          <div class="topic-name"><span class="topic-dot" style="background:var(--amber)"></span>Globalisation</div>
+          <div class="topic-body">Cultural erosion, economic inequality, immigration, outsourcing, global vs local identity. <em>Example: McDonald's adapting menus by country vs homogenising food culture.</em></div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <p><strong>Specific examples are what push Task Response to 7–8.</strong> "Studies show..." scores lower than "Finland's school system, which ranks among the world's best, demonstrates that..." — build your ideas bank with named examples, not vague references.</p>
+      </div>
+
+      <div class="block">
+        <div class="block-title">High-value academic phrases by function</div>
+        <div class="row"><span class="row-label">Stance</span><span class="row-text">I would contend that... / It is my firm conviction that... / From my perspective... / It would appear that...</span></div>
+        <div class="row"><span class="row-label">Conceding</span><span class="row-text">It must be conceded that... / Admittedly... / While there is some merit in... / It cannot be denied that...</span></div>
+        <div class="row"><span class="row-label">Evidence</span><span class="row-text">This is evidenced by... / A case in point is... / This is exemplified by... / This can be seen in...</span></div>
+        <div class="row"><span class="row-label">Cause-effect</span><span class="row-text">As a direct consequence of... / This inevitably leads to... / A knock-on effect of this is... / This gives rise to...</span></div>
+        <div class="row"><span class="row-label">Concluding</span><span class="row-text">On balance, it would appear that... / All things considered... / The evidence strongly suggests that...</span></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // Restore progress from localStorage
+  const saved = JSON.parse(localStorage.getItem('ielts-done') || '[]');
+  const done = new Set(saved);
+
+  saved.forEach(n => {
+    const card = document.getElementById('day-' + n);
+    if (card) card.classList.add('done');
+  });
+  updateStats();
+
+  function toggleDay(el, n) {
+    if (done.has(n)) {
+      done.delete(n);
+      el.classList.remove('done');
+    } else {
+      done.add(n);
+      el.classList.add('done');
+    }
+    localStorage.setItem('ielts-done', JSON.stringify([...done]));
+    updateStats();
+  }
+
+  function updateStats() {
+    const d = done.size;
+    document.getElementById('done-count').textContent = d + ' / 20';
+    document.getElementById('t2-count').textContent = (d * 3) + ' / 60';
+    document.getElementById('t1-count').textContent = (d * 2) + ' / 40';
+    document.getElementById('progress-bar').style.width = (d / 20 * 100) + '%';
+  }
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    document.getElementById('nav-' + name).classList.add('active');
+  }
+
+  // Make functions global
+  window.toggleDay = toggleDay;
+  window.showPage = showPage;
+</script>
+
+</Layout>
